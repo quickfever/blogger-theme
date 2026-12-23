@@ -7,6 +7,11 @@
   <meta name="description" content="Interactive preview for the Quickfever Modern Magazine Theme for Blogger (Blogspot), showcasing the homepage and single post layouts." />
   <meta property="og:title" content="Quickfever Modern Magazine Theme" />
   <meta property="og:description" content="Interactive preview for the Quickfever Modern Magazine Theme for Blogger (Blogspot), showcasing the homepage and single post layouts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QUICKFEVER" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Quickfever Modern Magazine Theme" />
+  <meta name="twitter:description" content="Interactive preview for the Quickfever Modern Magazine Theme for Blogger (Blogspot), showcasing the homepage and single post layouts." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -15,31 +20,47 @@
        Quickfever Blogger Theme - Core Design System & CSS
        ------------------------------------------------------------- */
     :root {
-      --qf-primary: #e00613;
-      --qf-primary-hover: #c0040f;
-      --qf-header-bg: #000000;
-      --qf-header-color: #ffffff;
-      --qf-text-main: #111111;
-      --qf-text-muted: #666666;
-      --qf-text-light: #888888;
+      --qf-primary: #0071e3;
+      --qf-primary-hover: #0077ed;
+      --qf-primary-soft: rgba(0, 113, 227, 0.08);
+      --qf-focus-ring: 0 0 0 3px rgba(0, 113, 227, 0.28);
+      --qf-header-bg: rgba(22, 22, 23, 0.94);
+      --qf-header-glass: rgba(22, 22, 23, 0.78);
+      --qf-header-glass-scrolled: rgba(22, 22, 23, 0.88);
+      --qf-header-color: #f5f5f7;
+      --qf-header-height: 52px;
+      --qf-demo-bar-height: 44px;
+      --qf-text-main: #1d1d1f;
+      --qf-text-muted: #6e6e73;
+      --qf-text-light: #86868b;
       --qf-bg-body: #ffffff;
-      --qf-bg-alt: #f8fafc;
-      --qf-border: #e5e7eb;
-      --qf-border-light: #f1f5f9;
-      --qf-discover-bg: #eef3fc;
-      --qf-discover-border: #dbe7f6;
-      --qf-hero-bg: #fdd7d7;
-      --qf-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --qf-radius-sm: 4px;
-      --qf-radius-md: 6px;
-      --qf-radius-lg: 8px;
-      --qf-container-width: 1240px;
+      --qf-surface: #ffffff;
+      --qf-bg-alt: #f0f2f5;
+      --qf-border: rgba(0, 0, 0, 0.08);
+      --qf-border-subtle: rgba(0, 0, 0, 0.08);
+      --qf-border-light: rgba(0, 0, 0, 0.04);
+      --qf-discover-bg: #f0f6fc;
+      --qf-discover-border: rgba(0, 113, 227, 0.14);
+      --qf-hero-bg: #f0f2f5;
+      --qf-font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --qf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --qf-shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
+      --qf-shadow-float: 0 18px 40px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+      --qf-radius-sm: 8px;
+      --qf-radius-md: 12px;
+      --qf-radius-lg: 16px;
+      --qf-container-width: 1200px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #ffffff;
     }
 
     body {
@@ -54,7 +75,14 @@
     a {
       color: inherit;
       text-decoration: none;
-      transition: color 0.15s ease, opacity 0.15s ease;
+      transition: color 0.18s var(--qf-ease), opacity 0.18s var(--qf-ease);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: none;
+      box-shadow: var(--qf-focus-ring);
     }
 
     img {
@@ -65,49 +93,52 @@
 
     /* Demo Switcher Bar */
     .demo-bar {
-      background: #111827;
-      color: #e2e8f0;
-      padding: 10px 20px;
+      background: #1d1d1f;
+      color: #f5f5f7;
+      padding: 0 20px;
+      height: var(--qf-demo-bar-height);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
-      border-bottom: 2px solid var(--qf-primary);
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
     .demo-bar strong {
       color: #ffffff;
       display: flex;
       align-items: center;
       gap: 8px;
+      font-weight: 600;
     }
     .demo-badge {
       background: var(--qf-primary);
       color: #fff;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 3px;
-      font-weight: 800;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.04em;
     }
     .demo-switch-btns {
       display: flex;
-      gap: 10px;
+      gap: 6px;
     }
     .demo-btn {
-      background: #1f2937;
-      color: #cbd5e1;
-      border: 1px solid #374151;
-      padding: 6px 14px;
-      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e5ea;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: 980px;
       cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: all 0.2s;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.18s var(--qf-ease), border-color 0.18s var(--qf-ease), color 0.18s var(--qf-ease);
     }
     .demo-btn.active, .demo-btn:hover {
       background: var(--qf-primary);
@@ -116,61 +147,115 @@
     }
 
     /* -------------------------------------------------------------
-       Header & Navigation
+       Full-Width Dark Frosted Glass Header
        ------------------------------------------------------------- */
     .qf-header {
+      position: sticky;
+      top: var(--qf-demo-bar-height);
+      z-index: 900;
+      height: var(--qf-header-height);
       background-color: var(--qf-header-bg);
       color: var(--qf-header-color);
-      height: 56px;
-      position: relative;
-      z-index: 900;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background-color 0.2s var(--qf-ease), border-color 0.2s var(--qf-ease), box-shadow 0.2s var(--qf-ease);
+    }
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .qf-header {
+        background-color: var(--qf-header-glass);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+      }
+      .qf-header.is-scrolled {
+        background-color: var(--qf-header-glass-scrolled);
+      }
+    }
+
+    .qf-header.is-scrolled {
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .qf-reading-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .qf-reading-progress-bar {
+      width: 100%;
+      height: 100%;
+      background-color: var(--qf-primary);
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.2s ease;
+    }
+
+    .qf-reading-progress-bar.is-active {
+      opacity: 1;
     }
 
     .qf-header-inner {
       max-width: var(--qf-container-width);
       height: 100%;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
     }
 
     .qf-header-left {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
+      min-width: 0;
     }
 
     .qf-hamburger-btn {
       background: none;
       border: none;
-      color: #fff;
+      color: var(--qf-header-color);
       cursor: pointer;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       margin-left: -6px;
+      transition: background-color 0.18s var(--qf-ease);
+    }
+    .qf-hamburger-btn:hover {
+      background-color: rgba(255, 255, 255, 0.12);
     }
     .qf-hamburger-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 19px;
+      height: 19px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 2.2;
+      stroke-width: 1.9;
       stroke-linecap: round;
     }
 
     .qf-logo {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 1.2px;
-      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--qf-header-color);
       text-transform: uppercase;
       white-space: nowrap;
-      display: flex;
-      align-items: center;
+      flex-shrink: 0;
+    }
+    .qf-logo:hover {
+      opacity: 0.82;
     }
 
     /* Main Desktop Navigation */
@@ -178,8 +263,8 @@
       display: flex;
       align-items: center;
       list-style: none;
-      gap: 22px;
-      margin-left: 20px;
+      gap: 24px;
+      margin-left: 10px;
     }
 
     .qf-nav > li {
@@ -187,90 +272,137 @@
     }
 
     .qf-nav > li > a {
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 600;
+      color: rgba(245, 245, 247, 0.82);
+      font-size: 13px;
+      font-weight: 500;
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 0;
+      gap: 4px;
+      padding: 8px 0;
       white-space: nowrap;
-      opacity: 0.95;
+      position: relative;
     }
-    .qf-nav > li > a:hover {
-      opacity: 1;
+    .qf-nav > li > a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1.5px;
+      background-color: var(--qf-primary);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.18s var(--qf-ease);
+    }
+    .qf-nav > li:hover > a,
+    .qf-nav > li:focus-within > a {
+      color: #ffffff;
+    }
+    .qf-nav > li:hover > a::after,
+    .qf-nav > li:focus-within > a::after {
+      transform: scaleX(1);
     }
 
     .qf-dropdown-icon {
       width: 10px;
       height: 10px;
-      fill: currentColor;
-      transition: transform 0.2s ease;
+      color: rgba(245, 245, 247, 0.62);
+      transition: transform 0.2s var(--qf-ease);
+    }
+    .qf-nav > li:hover .qf-dropdown-icon,
+    .qf-nav > li:focus-within .qf-dropdown-icon {
+      transform: rotate(180deg);
     }
 
-    /* Dropdown Menu */
-    .qf-nav > li:hover .qf-dropdown {
+    /* Dark Frosted Glass Dropdown Menu */
+    .qf-nav > li:hover .qf-dropdown,
+    .qf-nav > li:focus-within .qf-dropdown {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
     }
     .qf-dropdown {
       position: absolute;
-      top: 100%;
-      left: 0;
-      background: #111111;
-      min-width: 180px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-      border-radius: 4px;
-      padding: 8px 0;
+      top: calc(100% + 6px);
+      left: -12px;
+      background: rgba(28, 28, 30, 0.96);
+      min-width: 210px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.14);
+      border-radius: var(--qf-radius-md);
+      padding: 6px;
       list-style: none;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(8px);
-      transition: all 0.2s ease;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top left;
+      transition: opacity 0.18s var(--qf-ease), transform 0.18s var(--qf-ease), visibility 0.18s;
       z-index: 100;
-      border: 1px solid #222;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .qf-dropdown {
+        background: rgba(28, 28, 30, 0.84);
+        backdrop-filter: saturate(180%) blur(24px);
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+      }
+    }
+    .qf-dropdown::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -10px;
+      height: 10px;
     }
     .qf-dropdown li a {
       display: block;
-      padding: 8px 16px;
+      padding: 8px 12px;
       font-size: 13px;
-      color: #ddd;
+      color: rgba(245, 245, 247, 0.9);
       font-weight: 500;
+      border-radius: var(--qf-radius-sm);
+      transition: background-color 0.14s var(--qf-ease), color 0.14s var(--qf-ease);
     }
-    .qf-dropdown li a:hover {
-      background: #1a1a1a;
-      color: #fff;
+    .qf-dropdown li a:hover,
+    .qf-dropdown li a:focus-visible {
+      background-color: rgba(0, 113, 227, 0.26);
+      color: #ffffff;
     }
 
     /* Header Right Actions */
     .qf-header-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .qf-search-btn {
       background: none;
       border: none;
-      color: #ffffff;
+      color: var(--qf-header-color);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
-      opacity: 0.9;
-      transition: opacity 0.2s;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      opacity: 0.84;
+      transition: opacity 0.18s var(--qf-ease), background-color 0.18s var(--qf-ease);
     }
     .qf-search-btn:hover {
       opacity: 1;
+      background-color: rgba(255, 255, 255, 0.12);
     }
     .qf-search-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 2.2;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -279,17 +411,22 @@
       background-color: var(--qf-primary);
       color: #ffffff !important;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 6px 14px;
-      border-radius: 3px;
+      border-radius: 980px;
+      border: none;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.18s var(--qf-ease), transform 0.18s var(--qf-ease);
     }
     .qf-btn-red:hover {
       background-color: var(--qf-primary-hover);
+    }
+    .qf-btn-red:active {
+      transform: scale(0.98);
     }
 
     /* -------------------------------------------------------------
@@ -298,40 +435,36 @@
     .qf-main-wrap {
       max-width: var(--qf-container-width);
       margin: 0 auto;
-      padding: 24px 16px 60px;
+      padding: 32px 20px 72px;
     }
 
     .qf-section-title {
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--qf-text-muted);
-      letter-spacing: 1.2px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       margin-bottom: 16px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .qf-badge-red {
       color: var(--qf-primary);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       display: inline-block;
       margin-bottom: 4px;
-    }
-    .qf-badge-red::before {
-      content: '> ';
-      font-weight: 900;
     }
 
     /* -------------------------------------------------------------
        Homepage: Top APP DIRECTORY Section (Ranked 1 to 5)
        ------------------------------------------------------------- */
     .qf-app-directory {
-      margin-bottom: 40px;
+      margin-bottom: 44px;
     }
 
     .qf-rank-grid {
@@ -343,24 +476,33 @@
     .qf-rank-card {
       display: flex;
       flex-direction: column;
+      background-color: var(--qf-surface);
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-md);
+      padding: 10px 10px 14px;
+      transition: transform 0.2s var(--qf-ease), box-shadow 0.2s var(--qf-ease), border-color 0.2s var(--qf-ease);
+    }
+    .qf-rank-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--qf-shadow-card-hover);
+      border-color: rgba(0, 0, 0, 0.11);
     }
 
     .qf-rank-thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      background-color: #f1f3f5;
-      border-radius: var(--qf-radius-sm);
+      background-color: var(--qf-hero-bg);
+      border-radius: calc(var(--qf-radius-md) - 4px);
       overflow: hidden;
-      margin-bottom: 10px;
-      border: 1px solid #ededed;
+      margin-bottom: 12px;
     }
     .qf-rank-thumb img, .qf-rank-thumb svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.28s var(--qf-ease);
     }
     .qf-rank-card:hover .qf-rank-thumb img,
     .qf-rank-card:hover .qf-rank-thumb svg {
@@ -371,27 +513,31 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      padding: 0 2px;
     }
 
     .qf-rank-num {
-      font-size: 32px;
-      font-weight: 900;
+      font-size: 28px;
+      font-weight: 800;
       line-height: 1;
-      color: var(--qf-text-main);
-      min-width: 20px;
-      font-family: var(--qf-font-sans);
+      color: var(--qf-text-light);
+      min-width: 18px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
     }
 
     .qf-rank-meta {
       flex: 1;
+      min-width: 0;
     }
 
     .qf-rank-title {
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.35;
+      letter-spacing: -0.01em;
       color: var(--qf-text-main);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -402,10 +548,11 @@
     }
 
     .qf-rank-author {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--qf-text-muted);
     }
-    .qf-rank-author a {
+    .qf-rank-author a:hover {
+      color: var(--qf-primary);
       text-decoration: underline;
     }
 
@@ -413,86 +560,116 @@
        Homepage: ARTICLES Section
        ------------------------------------------------------------- */
     .qf-articles-section {
-      margin-top: 32px;
+      margin-top: 8px;
     }
 
     .qf-articles-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: stretch;
     }
 
-    /* Left Featured Article */
     .qf-featured-left {
       display: flex;
       flex-direction: column;
+    }
+    .qf-featured-left article {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background-color: var(--qf-surface);
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-lg);
+      padding: 16px 16px 24px;
+      transition: transform 0.2s var(--qf-ease), box-shadow 0.2s var(--qf-ease), border-color 0.2s var(--qf-ease);
+    }
+    .qf-featured-left article:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--qf-shadow-card-hover);
+      border-color: rgba(0, 0, 0, 0.11);
     }
 
     .qf-featured-thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #f1f3f5;
-      border-radius: var(--qf-radius-sm);
+      background: var(--qf-hero-bg);
+      border-radius: calc(var(--qf-radius-lg) - 6px);
       overflow: hidden;
-      margin-bottom: 14px;
-      border: 1px solid #ededed;
+      margin-bottom: 18px;
     }
     .qf-featured-thumb img, .qf-featured-thumb svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.3s var(--qf-ease);
     }
-    .qf-featured-left:hover .qf-featured-thumb img,
-    .qf-featured-left:hover .qf-featured-thumb svg {
-      transform: scale(1.02);
+    .qf-featured-left article:hover .qf-featured-thumb img,
+    .qf-featured-left article:hover .qf-featured-thumb svg {
+      transform: scale(1.025);
     }
 
     .qf-featured-title {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.25;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
       color: var(--qf-text-main);
-      margin: 6px 0 10px;
+      margin: 4px 0 10px;
+      padding: 0 4px;
     }
     .qf-featured-title a:hover {
       color: var(--qf-primary);
     }
 
+    .qf-featured-left .qf-badge-red,
     .qf-featured-snippet {
-      font-size: 14px;
-      color: var(--qf-text-muted);
-      line-height: 1.55;
+      padding: 0 4px;
     }
 
-    /* Right 2x2 Grid Articles */
+    .qf-featured-snippet {
+      font-size: 14.5px;
+      color: var(--qf-text-muted);
+      line-height: 1.6;
+    }
+
     .qf-articles-subgrid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px 24px;
+      gap: 16px;
     }
 
     .qf-sub-card {
       display: flex;
       flex-direction: column;
+      background-color: var(--qf-surface);
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-md);
+      padding: 12px 12px 16px;
+      transition: transform 0.2s var(--qf-ease), box-shadow 0.2s var(--qf-ease), border-color 0.2s var(--qf-ease);
+    }
+    .qf-sub-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--qf-shadow-card-hover);
+      border-color: rgba(0, 0, 0, 0.11);
     }
 
     .qf-sub-thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
-      background: #f1f3f5;
-      border-radius: var(--qf-radius-sm);
+      background: var(--qf-hero-bg);
+      border-radius: calc(var(--qf-radius-md) - 4px);
       overflow: hidden;
-      margin-bottom: 10px;
-      border: 1px solid #ededed;
+      margin-bottom: 12px;
     }
     .qf-sub-thumb img, .qf-sub-thumb svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.28s var(--qf-ease);
     }
     .qf-sub-card:hover .qf-sub-thumb img,
     .qf-sub-card:hover .qf-sub-thumb svg {
@@ -500,37 +677,43 @@
     }
 
     .qf-sub-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 600;
       line-height: 1.35;
+      letter-spacing: -0.012em;
       color: var(--qf-text-main);
-      margin: 4px 0 6px;
+      margin: 4px 0 8px;
     }
     .qf-sub-title a:hover {
       color: var(--qf-primary);
     }
 
     .qf-sub-meta {
-      font-size: 11px;
+      margin-top: auto;
+      font-size: 11.5px;
       color: var(--qf-text-muted);
     }
-    .qf-sub-meta a {
+    .qf-sub-meta a:hover {
+      color: var(--qf-primary);
       text-decoration: underline;
     }
 
     /* -------------------------------------------------------------
-       Single Post Page (Dia Browser layout)
+       Single Post Page
        ------------------------------------------------------------- */
     .qf-post-layout {
       display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 48px;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      gap: 32px;
       align-items: start;
     }
 
-    /* Post Main Content Column */
     .qf-post-main {
       min-width: 0;
+      background-color: var(--qf-surface);
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-lg);
+      padding: 36px 40px 44px;
     }
 
     .qf-post-header {
@@ -538,39 +721,43 @@
     }
 
     .qf-single-title {
-      font-size: 34px;
-      font-weight: 800;
-      line-height: 1.2;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.16;
       color: var(--qf-text-main);
       margin: 8px 0 12px;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
     }
 
     .qf-single-deck {
-      font-size: 17px;
+      font-size: 17.5px;
       line-height: 1.5;
-      color: #3e3e3e;
-      margin-bottom: 16px;
+      color: var(--qf-text-muted);
+      margin-bottom: 18px;
       font-weight: 400;
     }
 
     .qf-single-meta {
       font-size: 12.5px;
       color: var(--qf-text-muted);
-      padding-bottom: 16px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--qf-border);
     }
     .qf-single-meta a {
-      text-decoration: underline;
       color: var(--qf-text-main);
-      font-weight: 500;
+      font-weight: 600;
+    }
+    .qf-single-meta a:hover {
+      color: var(--qf-primary);
+      text-decoration: underline;
     }
 
-    /* Hero Image Wrapper with pink/pastel container */
     .qf-hero-box {
       background-color: var(--qf-hero-bg);
-      border-radius: var(--qf-radius-sm);
-      padding: 32px 24px;
+      border: 1px solid var(--qf-border-light);
+      border-radius: var(--qf-radius-md);
+      padding: 28px 24px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -580,55 +767,617 @@
       background: #ffffff;
       border-radius: var(--qf-radius-sm);
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
       max-width: 100%;
       width: 100%;
     }
 
-    /* Post Body Typography */
     .qf-post-body {
-      font-size: 16.5px;
+      font-size: 16px;
       line-height: 1.75;
-      color: #222222;
+      color: #1d1d1f;
+      max-width: 72ch;
     }
     .qf-post-body p {
       margin-bottom: 20px;
     }
     .qf-post-body h2 {
       font-size: 24px;
-      font-weight: 800;
-      margin: 36px 0 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 36px 0 14px;
       color: var(--qf-text-main);
-      line-height: 1.3;
+      line-height: 1.28;
     }
     .qf-post-body h3 {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 28px 0 14px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 28px 0 12px;
       color: var(--qf-text-main);
     }
     .qf-post-body ul, .qf-post-body ol {
-      margin: 16px 0 24px 24px;
+      margin: 14px 0 24px 22px;
     }
     .qf-post-body li {
       margin-bottom: 8px;
     }
     .qf-post-body blockquote {
-      border-left: 3px solid var(--qf-primary);
-      padding: 12px 20px;
-      margin: 24px 0;
-      background: #fafafa;
+      border-top: 1px solid var(--qf-border);
+      border-bottom: 1px solid var(--qf-border);
+      padding: 20px 8px;
+      margin: 28px 0;
+      font-size: 18px;
+      line-height: 1.55;
       font-style: italic;
-      color: #444;
+      color: var(--qf-text-muted);
     }
     .qf-post-body pre {
-      background: #111827;
-      color: #f3f4f6;
-      padding: 16px;
-      border-radius: 6px;
+      background: #1d1d1f;
+      color: #f5f5f7;
+      padding: 16px 18px;
+      border-radius: var(--qf-radius-md);
       overflow-x: auto;
       font-size: 13.5px;
       margin: 24px 0;
+    }
+
+    /* Automatic Foldable H2 & H3 Headings with Copy Link */
+    .qf-post-body h2.qf-heading-fold,
+    .qf-post-body h3.qf-heading-fold {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      scroll-margin-top: 116px;
+    }
+    @media (min-width: 640px) {
+      .qf-post-body h2.qf-heading-fold,
+      .qf-post-body h3.qf-heading-fold {
+        margin-left: -26px;
+      }
+    }
+    .qf-fold-toggle {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      letter-spacing: inherit;
+      line-height: inherit;
+      cursor: pointer;
+      border-radius: 6px;
+      max-width: 100%;
+      transition: color 0.16s var(--qf-ease);
+    }
+    .qf-fold-toggle:hover .qf-heading-text {
+      color: var(--qf-primary);
+    }
+    .qf-fold-chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      align-self: center;
+      fill: none;
+      stroke: var(--qf-text-light);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s var(--qf-ease), stroke 0.16s var(--qf-ease);
+    }
+    .qf-fold-toggle:hover .qf-fold-chevron {
+      stroke: var(--qf-text-main);
+    }
+    .qf-heading-fold.is-collapsed .qf-fold-chevron {
+      transform: rotate(-90deg);
+    }
+    .qf-heading-text {
+      min-width: 0;
+    }
+    .qf-copy-anchor {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      margin-left: 2px;
+      border-radius: 6px;
+      color: var(--qf-text-light);
+      cursor: pointer;
+      align-self: center;
+      opacity: 0.72;
+      transition: color 0.16s var(--qf-ease), background-color 0.16s var(--qf-ease), opacity 0.16s var(--qf-ease);
+    }
+    .qf-heading-fold:hover .qf-copy-anchor,
+    .qf-copy-anchor:focus-visible,
+    .qf-copy-anchor.is-copied {
+      opacity: 1;
+    }
+    .qf-copy-anchor:hover {
+      color: var(--qf-primary);
+      background-color: var(--qf-primary-soft);
+    }
+    .qf-copy-anchor.is-copied {
+      color: var(--qf-primary);
+    }
+    .qf-anchor-icon {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .qf-copy-toast {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--qf-primary);
+      white-space: nowrap;
+    }
+    .qf-copy-anchor.is-copied .qf-copy-toast {
+      display: inline;
+    }
+    .qf-fold-panel {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.24s var(--qf-ease), opacity 0.18s var(--qf-ease);
+    }
+    .qf-fold-panel.is-collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    .qf-fold-panel-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .qf-fold-panel-inner > :first-child {
+      margin-top: 6px;
+    }
+    .qf-fold-panel-inner > :last-child {
+      margin-bottom: 16px;
+    }
+
+    /* Breadcrumbs, Meta, Fold All, Code Copy, Lightbox, Share, Related, Comments, TOC, Back-to-Top, Search Results */
+    .qf-breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--qf-text-muted);
+      margin-bottom: 12px;
+    }
+    .qf-breadcrumbs a {
+      color: var(--qf-text-muted);
+      font-weight: 500;
+    }
+    .qf-breadcrumbs a:hover {
+      color: var(--qf-primary);
+    }
+    .qf-crumb-sep {
+      color: var(--qf-text-light);
+    }
+    .qf-crumb-current {
+      color: var(--qf-text-main);
+      font-weight: 500;
+      max-width: 36ch;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qf-single-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .qf-meta-sep {
+      color: var(--qf-text-light);
+    }
+    .qf-meta-updated,
+    .qf-read-time {
+      color: var(--qf-text-muted);
+    }
+    .qf-fold-all-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      background: #f9fafb;
+      border: 1px solid var(--qf-border);
+      border-radius: var(--qf-radius-sm);
+      font-size: 12px;
+      color: var(--qf-text-muted);
+    }
+    .qf-fold-all-bar[hidden] {
+      display: none !important;
+    }
+    .qf-fold-all-btn {
+      background: #ffffff;
+      border: 1px solid var(--qf-border);
+      color: var(--qf-text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.16s var(--qf-ease), color 0.16s var(--qf-ease);
+    }
+    .qf-fold-all-btn:hover {
+      border-color: var(--qf-primary);
+      color: var(--qf-primary);
+    }
+    .qf-code-wrap {
+      position: relative;
+      margin: 24px 0;
+    }
+    .qf-code-wrap pre {
+      margin: 0;
+      padding-right: 78px;
+    }
+    .qf-copy-code-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f5f5f7;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s var(--qf-ease), border-color 0.16s var(--qf-ease);
+    }
+    .qf-copy-code-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .qf-copy-code-btn.is-copied {
+      background: var(--qf-primary);
+      border-color: var(--qf-primary);
+      color: #ffffff;
+    }
+    .qf-post-body img,
+    .qf-hero-inner img,
+    .qf-hero-inner svg {
+      cursor: zoom-in;
+    }
+    .qf-lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 15, 17, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s var(--qf-ease), visibility 0.2s;
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .qf-lightbox-overlay {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+    }
+    .qf-lightbox-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .qf-lightbox-img {
+      max-width: min(94vw, 1180px);
+      max-height: 86vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      background: #ffffff;
+      object-fit: contain;
+    }
+    .qf-lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s var(--qf-ease);
+    }
+    .qf-lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .qf-share-bar {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--qf-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .qf-share-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--qf-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .qf-share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .qf-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #ffffff;
+      border: 1px solid var(--qf-border);
+      border-radius: 980px;
+      color: var(--qf-text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s var(--qf-ease), color 0.16s var(--qf-ease), background-color 0.16s var(--qf-ease);
+    }
+    .qf-share-btn:hover {
+      border-color: var(--qf-primary);
+      color: var(--qf-primary);
+      background: var(--qf-primary-soft);
+    }
+    .qf-share-btn.is-copied {
+      background: var(--qf-primary);
+      border-color: var(--qf-primary);
+      color: #ffffff;
+    }
+    .qf-related-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--qf-border);
+    }
+    .qf-related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .qf-related-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--qf-surface);
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-md);
+      padding: 12px;
+      transition: transform 0.2s var(--qf-ease), box-shadow 0.2s var(--qf-ease);
+    }
+    .qf-related-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--qf-shadow-card-hover);
+    }
+    .qf-related-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--qf-text-main);
+      margin-top: 4px;
+    }
+    .qf-related-card:hover .qf-related-title {
+      color: var(--qf-primary);
+    }
+    .qf-comments-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--qf-border);
+    }
+    .qf-comments-heading {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--qf-text-main);
+      margin-bottom: 18px;
+    }
+    .qf-comment-card {
+      margin-bottom: 14px;
+      padding: 16px 18px;
+      background: #ffffff;
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-md);
+    }
+    .qf-comment-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .qf-comment-author {
+      font-weight: 700;
+      color: var(--qf-text-main);
+    }
+    .qf-comment-time {
+      font-size: 11.5px;
+      color: var(--qf-text-light);
+    }
+    .qf-comment-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #374151;
+    }
+    .qf-toc-card {
+      background: var(--qf-surface);
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-md);
+      overflow: hidden;
+      position: sticky;
+      top: 116px;
+    }
+    .qf-toc-card[hidden] {
+      display: none !important;
+    }
+    .qf-toc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      background: #f9fafb;
+      border-bottom: 1px solid var(--qf-border-light);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--qf-text-muted);
+    }
+    .qf-toc-list {
+      list-style: none;
+      padding: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .qf-toc-item a {
+      display: block;
+      padding: 6px 10px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--qf-text-muted);
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: color 0.14s var(--qf-ease), background-color 0.14s var(--qf-ease), border-color 0.14s var(--qf-ease);
+    }
+    .qf-toc-item.is-h3 a {
+      padding-left: 22px;
+      font-size: 12.5px;
+    }
+    .qf-toc-item a:hover {
+      color: var(--qf-text-main);
+      background: rgba(0, 0, 0, 0.03);
+    }
+    .qf-toc-item a.is-active {
+      color: var(--qf-primary);
+      font-weight: 600;
+      background: var(--qf-primary-soft);
+      border-left-color: var(--qf-primary);
+    }
+    .qf-back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 850;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--qf-border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--qf-text-main);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.2s var(--qf-ease), transform 0.2s var(--qf-ease), visibility 0.2s, background-color 0.16s var(--qf-ease), color 0.16s var(--qf-ease);
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .qf-back-to-top {
+        backdrop-filter: saturate(180%) blur(16px);
+        -webkit-backdrop-filter: saturate(180%) blur(16px);
+      }
+    }
+    .qf-back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .qf-back-to-top:hover {
+      background: var(--qf-primary);
+      border-color: var(--qf-primary);
+      color: #ffffff;
+    }
+    .qf-back-to-top svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .qf-search-results {
+      margin-top: 10px;
+      border-top: 1px solid var(--qf-border-light);
+      padding-top: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .qf-search-results[hidden] {
+      display: none !important;
+    }
+    .qf-search-result-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      border-radius: var(--qf-radius-sm);
+      color: var(--qf-text-main);
+      transition: background-color 0.14s var(--qf-ease);
+    }
+    .qf-search-result-item:hover {
+      background: var(--qf-primary-soft);
+    }
+    .qf-search-result-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--qf-text-main);
+    }
+    .qf-search-result-item:hover .qf-search-result-title {
+      color: var(--qf-primary);
+    }
+    .qf-search-result-meta {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--qf-text-light);
+    }
+    .qf-search-empty {
+      padding: 12px 10px;
+      font-size: 13px;
+      color: var(--qf-text-muted);
+      text-align: center;
     }
 
     /* -------------------------------------------------------------
@@ -637,23 +1386,23 @@
     .qf-sidebar {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 20px;
     }
 
-    /* Discover More Widget */
     .qf-widget-discover {
-      background: #ffffff;
-      border: 1px solid var(--qf-discover-border);
-      border-radius: var(--qf-radius-sm);
+      background: var(--qf-surface);
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-md);
       overflow: hidden;
     }
 
     .qf-discover-head {
       background-color: var(--qf-discover-bg);
-      padding: 12px 18px;
-      font-size: 14.5px;
+      padding: 12px 16px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #1e293b;
+      letter-spacing: -0.01em;
+      color: var(--qf-text-main);
       border-bottom: 1px solid var(--qf-discover-border);
     }
 
@@ -665,43 +1414,45 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 18px;
+      padding: 11px 16px;
       font-size: 13.5px;
       font-weight: 500;
-      color: #334155;
-      border-bottom: 1px solid #f1f5f9;
-      transition: all 0.15s ease;
+      color: var(--qf-text-main);
+      border-bottom: 1px solid var(--qf-border-light);
+      transition: background-color 0.16s var(--qf-ease), color 0.16s var(--qf-ease);
     }
-    .qf-discover-item:last-child {
+    .qf-discover-list li:last-child .qf-discover-item {
       border-bottom: none;
     }
     .qf-discover-item:hover {
-      background-color: #f8fafc;
+      background-color: var(--qf-primary-soft);
       color: var(--qf-primary);
-      padding-left: 21px;
     }
     .qf-chevron-icon {
       width: 14px;
       height: 14px;
       fill: none;
-      stroke: #94a3b8;
+      stroke: var(--qf-text-light);
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
-      transition: stroke 0.15s, transform 0.15s;
+      transition: stroke 0.16s var(--qf-ease), transform 0.16s var(--qf-ease);
     }
     .qf-discover-item:hover .qf-chevron-icon {
       stroke: var(--qf-primary);
-      transform: translateX(2px);
+      transform: translateX(3px);
     }
 
-    /* Sidebar Section: Top News */
     .qf-widget-topnews {
-      margin-top: 8px;
+      background: var(--qf-surface);
+      border: 1px solid var(--qf-border-subtle);
+      border-radius: var(--qf-radius-md);
+      padding: 16px;
     }
     .qf-widget-title {
       font-size: 13.5px;
-      font-weight: 800;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--qf-text-main);
       margin-bottom: 14px;
     }
@@ -717,12 +1468,12 @@
       align-items: center;
     }
     .qf-news-thumb {
-      width: 70px;
-      height: 50px;
+      width: 68px;
+      height: 48px;
       flex-shrink: 0;
-      border-radius: 3px;
+      border-radius: 6px;
       overflow: hidden;
-      background: #f1f3f5;
+      background: var(--qf-hero-bg);
     }
     .qf-news-thumb img, .qf-news-thumb svg {
       width: 100%;
@@ -734,7 +1485,7 @@
       font-size: 13px;
       font-weight: 600;
       line-height: 1.35;
-      color: #111;
+      color: var(--qf-text-main);
     }
     .qf-news-title a:hover {
       color: var(--qf-primary);
@@ -744,16 +1495,18 @@
        Footer
        ------------------------------------------------------------- */
     .qf-footer {
-      background: #111111;
-      color: #999999;
-      font-size: 13px;
-      padding: 40px 16px 24px;
-      margin-top: 60px;
-      border-top: 1px solid #222;
+      background: #ffffff;
+      color: var(--qf-text-muted);
+      font-size: 12.5px;
+      max-width: var(--qf-container-width);
+      margin: 40px auto 0;
+      padding: 0 20px 36px;
     }
     .qf-footer-inner {
-      max-width: var(--qf-container-width);
+      width: 100%;
       margin: 0 auto;
+      padding-top: 32px;
+      border-top: 1px solid var(--qf-border);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -761,39 +1514,47 @@
       text-align: center;
     }
     .qf-footer-logo {
-      font-size: 20px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 1px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--qf-text-main);
+      letter-spacing: 0.08em;
     }
     .qf-footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      justify-content: center;
+      gap: 22px;
       list-style: none;
     }
     .qf-footer-links a {
-      color: #bbb;
+      color: var(--qf-text-muted);
+      font-weight: 500;
     }
     .qf-footer-links a:hover {
-      color: #fff;
+      color: var(--qf-text-main);
     }
     .qf-footer-copy {
-      color: #666;
+      color: var(--qf-text-light);
       font-size: 12px;
     }
 
     /* -------------------------------------------------------------
-       Mobile Off-canvas Drawer & Overlay
+       Mobile Frosted Drawer & Spotlight Search Modal
        ------------------------------------------------------------- */
     .qf-drawer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
+      background: rgba(0, 0, 0, 0.28);
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s ease;
+      transition: opacity 0.24s var(--qf-ease), visibility 0.24s;
       z-index: 1100;
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .qf-drawer-overlay {
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
     }
     .qf-drawer-overlay.active {
       opacity: 1;
@@ -806,15 +1567,23 @@
       left: 0;
       bottom: 0;
       width: 290px;
-      background: #111111;
-      color: #fff;
+      background: rgba(22, 22, 23, 0.96);
+      color: #f5f5f7;
       transform: translateX(-100%);
-      transition: transform 0.3s ease;
+      transition: transform 0.26s var(--qf-ease);
       z-index: 1200;
-      padding: 24px 20px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      box-shadow: 4px 0 24px rgba(0,0,0,0.4);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 8px 0 32px rgba(0, 0, 0, 0.28);
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .qf-drawer {
+        background: rgba(22, 22, 23, 0.86);
+        backdrop-filter: saturate(180%) blur(24px);
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+      }
     }
     .qf-drawer.active {
       transform: translateX(0);
@@ -824,80 +1593,161 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #222;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .qf-drawer-close {
       background: none;
       border: none;
-      color: #aaa;
+      color: rgba(245, 245, 247, 0.72);
       cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       font-size: 20px;
-      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s var(--qf-ease), color 0.16s var(--qf-ease);
     }
     .qf-drawer-close:hover {
-      color: #fff;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
     }
 
     .qf-drawer-nav {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 4px;
     }
     .qf-drawer-nav a {
       font-size: 15px;
-      font-weight: 600;
-      color: #eee;
+      font-weight: 500;
+      color: rgba(245, 245, 247, 0.88);
       display: block;
-      padding: 8px 0;
+      padding: 10px 12px;
+      border-radius: var(--qf-radius-sm);
+      transition: background-color 0.16s var(--qf-ease), color 0.16s var(--qf-ease);
     }
     .qf-drawer-nav a:hover {
-      color: var(--qf-primary);
+      background-color: rgba(0, 113, 227, 0.24);
+      color: #ffffff;
     }
 
-    /* Search Modal */
+    /* Frosted Spotlight Search Modal */
     .qf-search-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.7);
+      background: rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding-top: 100px;
+      padding: 96px 16px 24px;
       z-index: 1300;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.2s ease;
+      pointer-events: none;
+      transition: opacity 0.2s var(--qf-ease), visibility 0.2s;
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .qf-search-modal {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
     }
     .qf-search-modal.active {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
     }
     .qf-search-box {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
       width: 100%;
       max-width: 600px;
-      border-radius: 8px;
-      padding: 20px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
-      position: relative;
+      border-radius: var(--qf-radius-lg);
+      padding: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.06);
+      transform: translateY(-10px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.22s var(--qf-ease), opacity 0.2s var(--qf-ease);
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .qf-search-box {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: saturate(180%) blur(24px);
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+      }
+    }
+    .qf-search-modal.active .qf-search-box {
+      transform: translateY(0) scale(1);
+      opacity: 1;
     }
     .qf-search-input-wrap {
       display: flex;
+      align-items: center;
       gap: 10px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--qf-border);
+      border-radius: var(--qf-radius-md);
+      padding: 6px 6px 6px 14px;
+      transition: border-color 0.18s var(--qf-ease), box-shadow 0.18s var(--qf-ease), background-color 0.18s var(--qf-ease);
+    }
+    .qf-search-input-wrap:focus-within {
+      background: #ffffff;
+      border-color: var(--qf-primary);
+      box-shadow: var(--qf-focus-ring);
+    }
+    .qf-search-lead-icon {
+      width: 17px;
+      height: 17px;
+      color: var(--qf-text-muted);
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .qf-search-input {
       flex: 1;
-      padding: 12px 16px;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
+      min-width: 0;
+      padding: 7px 0;
+      border: none;
+      background: transparent;
+      font-family: inherit;
       font-size: 15px;
+      color: var(--qf-text-main);
       outline: none;
     }
-    .qf-search-input:focus {
-      border-color: var(--qf-primary);
+    .qf-search-input:focus-visible {
+      box-shadow: none;
+    }
+    .qf-search-input::placeholder {
+      color: var(--qf-text-light);
+    }
+    .qf-search-hints {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 11.5px;
+      color: var(--qf-text-muted);
+    }
+    .qf-kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--qf-text-main);
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--qf-border);
+      border-radius: 4px;
     }
 
     /* -------------------------------------------------------------
@@ -905,8 +1755,8 @@
        ------------------------------------------------------------- */
     @media (max-width: 1080px) {
       .qf-nav {
-        gap: 14px;
-        margin-left: 14px;
+        gap: 16px;
+        margin-left: 6px;
       }
       .qf-nav > li > a {
         font-size: 12.5px;
@@ -920,6 +1770,9 @@
     }
 
     @media (max-width: 860px) {
+      .qf-hamburger-btn {
+        display: flex;
+      }
       .qf-nav {
         display: none;
       }
@@ -929,20 +1782,53 @@
       .qf-rank-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .qf-search-hints .qf-hint-shortcut {
+        display: none;
+      }
+      .demo-bar strong {
+        font-size: 11.5px;
+      }
     }
 
     @media (max-width: 580px) {
+      .qf-main-wrap {
+        padding: 20px 14px 56px;
+      }
+      .qf-footer {
+        padding: 0 14px 28px;
+      }
       .qf-rank-grid {
+        grid-template-columns: 1fr;
+      }
+      .qf-related-grid {
         grid-template-columns: 1fr;
       }
       .qf-articles-subgrid {
         grid-template-columns: 1fr;
       }
+      .qf-post-main {
+        padding: 22px 18px 28px;
+        border-radius: var(--qf-radius-md);
+      }
       .qf-single-title {
-        font-size: 26px;
+        font-size: 25px;
       }
       .qf-single-deck {
-        font-size: 15px;
+        font-size: 15.5px;
+      }
+      .demo-bar strong {
+        display: none;
+      }
+      .demo-bar {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -1009,6 +1895,9 @@
         <a href="https://instagram.com" target="_blank" rel="noopener" class="qf-btn-red">Instagram</a>
       </div>
     </div>
+    <div class="qf-reading-progress" aria-hidden="true">
+      <div class="qf-reading-progress-bar" id="readingProgressBar"></div>
+    </div>
   </header>
 
   <!-- ==================== VIEW 1: HOMEPAGE (Screenshot 2) ==================== -->
@@ -1021,7 +1910,7 @@
         
         <!-- Rank Item 1 -->
         <article class="qf-rank-card">
-          <div class="qf-rank-thumb" style="background:#ffdada; padding: 6px;">
+          <div class="qf-rank-thumb" style="background: var(--qf-hero-bg); padding: 6px;">
             <!-- Dia browser mockup SVG -->
             <svg viewBox="0 0 240 150" style="width:100%;height:100%;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
               <rect width="240" height="150" fill="#ffffff" rx="4"/>
@@ -1297,13 +2186,26 @@
       <!-- Left Column: Article Content -->
       <article class="qf-post-main">
         <header class="qf-post-header">
+          <nav class="qf-breadcrumbs" aria-label="Breadcrumb">
+            <a href="#home" onclick="switchView('home'); return false;">Home</a>
+            <span class="qf-crumb-sep" aria-hidden="true">&rsaquo;</span>
+            <a href="#apps-software">Apps &amp; Software</a>
+            <span class="qf-crumb-sep" aria-hidden="true">&rsaquo;</span>
+            <span class="qf-crumb-current">Dia Browser Guide</span>
+          </nav>
           <div class="qf-badge-red">APPS &amp; SOFTWARE</div>
           <h1 class="qf-single-title">Dia Browser Guide: Features, AI Tools, and What Happens to Arc</h1>
           <p class="qf-single-deck">
             A practical guide to Dia Browser by The Browser Company. Learn how its multi-tab AI reasoning, Morning Brief, and Arc migration wizard work.
           </p>
           <div class="qf-single-meta">
-            by <a href="#author">Dev Mimrot</a> &#160; November 13, 2026
+            <span>by <a href="#author">Dev Mimrot</a></span>
+            <span class="qf-meta-sep" aria-hidden="true">&middot;</span>
+            <time>November 13, 2026</time>
+            <span class="qf-meta-sep" aria-hidden="true">&middot;</span>
+            <span class="qf-meta-updated">Updated <time>November 16, 2026</time></span>
+            <span class="qf-meta-sep" aria-hidden="true">&middot;</span>
+            <span class="qf-read-time" id="qfReadTime"></span>
           </div>
         </header>
 
@@ -1359,6 +2261,11 @@
           </div>
         </div>
 
+        <div class="qf-fold-all-bar" id="qfFoldAllBar" hidden>
+          <span id="qfSectionCount">Sections</span>
+          <button type="button" class="qf-fold-all-btn" id="qfFoldAllBtn">Collapse all</button>
+        </div>
+
         <div class="qf-post-body">
           <p>
             The Browser Company has officially unveiled Dia, their next-generation AI-first web browser designed to fundamentally rethink how we interact with information online. While Arc revolutionized tab management with spaces, pinned tabs, and vertical sidebars, Dia pivots toward proactive machine intelligence.
@@ -1377,16 +2284,67 @@
           <p>
             For millions of existing Arc users, the pressing question is continuity. The Browser Company provides an automated Migration Wizard that ports your Spaces, Pinned Tabs, and Profiles seamlessly into Dia.
           </p>
+          <h3>What Changes After Importing</h3>
           <ul>
             <li><strong>Spaces to Channels:</strong> Your favorite spaces convert into reactive channels.</li>
             <li><strong>Morning Brief:</strong> A quick digest summarizing newly updated tabs while you slept.</li>
             <li><strong>Keyboard shortcuts:</strong> Fully compatible with Arc's command palette.</li>
           </ul>
+          <pre><code>dia --import-profile=arc --sync-spaces=true</code></pre>
+        </div>
+
+        <div class="qf-share-bar">
+          <span class="qf-share-label">Share article</span>
+          <div class="qf-share-actions">
+            <button type="button" class="qf-share-btn" id="qfShareCopy">Copy link</button>
+            <a class="qf-share-btn" id="qfShareX" href="#" target="_blank" rel="noopener noreferrer">Share on X</a>
+            <a class="qf-share-btn" id="qfShareReddit" href="#" target="_blank" rel="noopener noreferrer">Reddit</a>
+            <a class="qf-share-btn" id="qfShareEmail" href="#">Email</a>
+          </div>
+        </div>
+
+        <section class="qf-related-section">
+          <h2 class="qf-section-title">Related Articles</h2>
+          <div class="qf-related-grid">
+            <a class="qf-related-card" href="#firefox-post">
+              <span class="qf-badge-red">APPS &amp; SOFTWARE</span>
+              <div class="qf-related-title">Mozilla Firefox update tracker and offline download link</div>
+            </a>
+            <a class="qf-related-card" href="#vpns">
+              <span class="qf-badge-red">APPS &amp; SOFTWARE</span>
+              <div class="qf-related-title">5 free and Reliable VPNs for Windows 11</div>
+            </a>
+            <a class="qf-related-card" href="#dns-post">
+              <span class="qf-badge-red">INTERNET &amp; CLOUD</span>
+              <div class="qf-related-title">Best Free and Public DNS Servers List</div>
+            </a>
+          </div>
+        </section>
+
+        <div class="qf-comments-section">
+          <h3 class="qf-comments-heading">Comments (1)</h3>
+          <div class="qf-comment-card">
+            <div class="qf-comment-header">
+              <span class="qf-comment-author">Maya Patel</span>
+              <span class="qf-meta-sep" aria-hidden="true">&middot;</span>
+              <span class="qf-comment-time">November 14, 2026 at 9:05 AM</span>
+            </div>
+            <div class="qf-comment-body">
+              The migration wizard ported all my Arc pinned tabs without losing a single workspace.
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- Right Column: Sidebar (Discover more widget & Top News) -->
+      <!-- Right Column: Sidebar (TOC, Discover more widget & Top News) -->
       <aside class="qf-sidebar">
+        <nav class="qf-toc-card" id="qfTocCard" aria-label="Table of contents" hidden>
+          <div class="qf-toc-head">
+            <span>On this page</span>
+            <button type="button" class="qf-fold-all-btn" id="qfTocFoldAll">Collapse all</button>
+          </div>
+          <ul class="qf-toc-list" id="qfTocList"></ul>
+        </nav>
         
         <!-- Discover More Widget (Exact Match with Image 1) -->
         <div class="qf-widget-discover">
@@ -1515,30 +2473,60 @@
     </div>
   </aside>
 
-  <!-- Search Modal -->
-  <div class="qf-search-modal" id="searchModal" onclick="if(event.target===this) toggleSearch()">
+  <!-- Frosted Spotlight Search Modal -->
+  <div class="qf-search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search dialog" onclick="if(event.target===this) toggleSearch()">
     <div class="qf-search-box">
       <div class="qf-search-input-wrap">
-        <input type="text" class="qf-search-input" placeholder="Search guides, tools, OS, downloads..." id="searchField" onkeydown="if(event.key==='Enter') doSearch()" />
-        <button class="qf-btn-red" style="padding: 10px 18px;" onclick="doSearch()">Search</button>
+        <svg class="qf-search-lead-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="22" y2="22" />
+        </svg>
+        <input type="text" class="qf-search-input" autocomplete="off" placeholder="Search guides, tools, OS, downloads..." id="searchField" onkeydown="if(event.key==='Enter') doSearch()" />
+        <button class="qf-btn-red" style="padding: 7px 16px;" onclick="doSearch()">Search</button>
       </div>
-      <p id="searchFeedback" style="display:none; margin-top:12px; font-size:13px; color:#374151;"></p>
+      <div class="qf-search-hints">
+        <span>Press <span class="qf-kbd">Enter</span> to search</span>
+        <span class="qf-hint-shortcut"><span class="qf-kbd">&#8984;K</span> / <span class="qf-kbd">Ctrl+K</span> &middot; <span class="qf-kbd">Esc</span> to close</span>
+      </div>
+      <div class="qf-search-results" id="searchResults" hidden></div>
+      <p id="searchFeedback" style="display:none; margin-top:10px; padding:8px 12px; border-radius:8px; background:rgba(0,113,227,0.08); font-size:13px; color:#1d1d1f;"></p>
     </div>
   </div>
 
+  <!-- Image Lightbox Overlay -->
+  <div class="qf-lightbox-overlay" id="qfLightbox" role="dialog" aria-modal="true" aria-label="Image preview" onclick="if(event.target===this) closeLightbox()">
+    <button type="button" class="qf-lightbox-close" onclick="closeLightbox()" aria-label="Close image preview">&times;</button>
+    <img class="qf-lightbox-img" id="qfLightboxImg" src="" alt="" />
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="qf-back-to-top" id="qfBackToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6" /></svg>
+  </button>
+
   <!-- Interactive JavaScript -->
   <script>
+    let qfLastFocus = null;
+    let qfActiveView = 'home';
+
     function switchView(view) {
       const homeView = document.getElementById('view-home');
       const postView = document.getElementById('view-post');
       const btnHome = document.getElementById('btnShowHome');
       const btnPost = document.getElementById('btnShowPost');
+      const progressBar = document.getElementById('readingProgressBar');
+
+      qfActiveView = view;
 
       if (view === 'home') {
         homeView.style.display = 'block';
         postView.style.display = 'none';
         btnHome.classList.add('active');
         btnPost.classList.remove('active');
+        if (progressBar) {
+          progressBar.classList.remove('is-active');
+          progressBar.style.transform = 'scaleX(0)';
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         homeView.style.display = 'none';
@@ -1547,6 +2535,7 @@
         btnHome.classList.remove('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+      setTimeout(updateScrollUI, 50);
     }
 
     function toggleDrawer() {
@@ -1559,13 +2548,24 @@
     function toggleSearch() {
       const modal = document.getElementById('searchModal');
       const feedback = document.getElementById('searchFeedback');
-      modal.classList.toggle('active');
-      if (modal.classList.contains('active')) {
+      const willOpen = !modal.classList.contains('active');
+      if (willOpen) {
+        qfLastFocus = document.activeElement;
         if (feedback) {
           feedback.style.display = 'none';
           feedback.textContent = '';
         }
-        setTimeout(() => document.getElementById('searchField').focus(), 100);
+        modal.classList.add('active');
+        setTimeout(() => {
+          const input = document.getElementById('searchField');
+          if (input) { input.focus(); input.select(); }
+        }, 60);
+      } else {
+        modal.classList.remove('active');
+        if (qfLastFocus && typeof qfLastFocus.focus === 'function') {
+          qfLastFocus.focus();
+          qfLastFocus = null;
+        }
       }
     }
 
@@ -1578,13 +2578,433 @@
       }
     }
 
+    let qfTocLinks = [];
+
+    function closeLightbox() {
+      const lb = document.getElementById('qfLightbox');
+      if (lb) lb.classList.remove('active');
+    }
+
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('qfLightbox');
+      const img = document.getElementById('qfLightboxImg');
+      if (!lb || !img || !src) return;
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('active');
+    }
+
+    let scrollTicking = false;
+    function updateScrollUI() {
+      const header = document.querySelector('.qf-header');
+      const progressBar = document.getElementById('readingProgressBar');
+      const backToTopBtn = document.getElementById('qfBackToTop');
+      const article = document.querySelector('#view-post .qf-post-main');
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+
+      if (header) {
+        header.classList.toggle('is-scrolled', scrollY > 8);
+      }
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('is-visible', scrollY > 320);
+      }
+      if (progressBar && qfActiveView === 'post' && article) {
+        const rect = article.getBoundingClientRect();
+        const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.55);
+        const passed = Math.min(total, Math.max(0, -rect.top + 100));
+        const ratio = Math.min(1, Math.max(0, passed / total));
+        progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        progressBar.classList.toggle('is-active', scrollY > 12);
+      }
+      if (qfActiveView === 'post' && qfTocLinks.length > 0) {
+        let activeId = qfTocLinks[0].id;
+        for (const item of qfTocLinks) {
+          const hNode = document.getElementById(item.id);
+          if (hNode && hNode.getBoundingClientRect().top <= 165) {
+            activeId = item.id;
+          }
+        }
+        for (const item of qfTocLinks) {
+          item.link.classList.toggle('is-active', item.id === activeId);
+        }
+      }
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateScrollUI);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollUI, { passive: true });
+
     window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleSearch();
+        return;
+      }
       if (e.key === 'Escape') {
-        document.getElementById('searchModal').classList.remove('active');
+        const lb = document.getElementById('qfLightbox');
+        const modal = document.getElementById('searchModal');
+        if (lb && lb.classList.contains('active')) closeLightbox();
+        if (modal && modal.classList.contains('active')) toggleSearch();
         document.getElementById('mobileDrawer').classList.remove('active');
         document.getElementById('drawerOverlay').classList.remove('active');
       }
     });
+
+    function slugifyHeading(text, usedIds) {
+      const base = text.toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-') || 'section';
+      let slug = base;
+      let count = 2;
+      while (usedIds[slug]) {
+        slug = base + '-' + count;
+        count++;
+      }
+      usedIds[slug] = true;
+      return slug;
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      done();
+    }
+
+    function copyTextToClipboard(text, done) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        return;
+      }
+      fallbackCopy(text, done);
+    }
+
+    const qfHeadingRegistry = [];
+    const qfFoldAllBar = document.getElementById('qfFoldAllBar');
+    const qfFoldAllBtn = document.getElementById('qfFoldAllBtn');
+    const qfTocFoldAll = document.getElementById('qfTocFoldAll');
+    const qfSectionCount = document.getElementById('qfSectionCount');
+
+    function setHeadingState(entry, collapsed) {
+      entry.node.classList.toggle('is-collapsed', collapsed);
+      entry.toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      entry.toggleBtn.setAttribute('aria-label', (collapsed ? 'Expand section: ' : 'Collapse section: ') + entry.label);
+      if (entry.panel) entry.panel.classList.toggle('is-collapsed', collapsed);
+    }
+
+    function syncFoldAllButtons() {
+      if (qfHeadingRegistry.length === 0) return;
+      const allCollapsed = qfHeadingRegistry.every((item) => item.node.classList.contains('is-collapsed'));
+      const label = allCollapsed ? 'Expand all' : 'Collapse all';
+      if (qfFoldAllBtn) qfFoldAllBtn.textContent = label;
+      if (qfTocFoldAll) qfTocFoldAll.textContent = label;
+    }
+
+    function toggleAllSections() {
+      if (qfHeadingRegistry.length === 0) return;
+      const shouldExpand = qfHeadingRegistry.every((item) => item.node.classList.contains('is-collapsed'));
+      qfHeadingRegistry.forEach((item) => setHeadingState(item, !shouldExpand));
+      syncFoldAllButtons();
+      setTimeout(updateScrollUI, 260);
+    }
+
+    if (qfFoldAllBtn) qfFoldAllBtn.addEventListener('click', toggleAllSections);
+    if (qfTocFoldAll) qfTocFoldAll.addEventListener('click', toggleAllSections);
+
+    function enhanceHeadingsInContainer(container, tagName, stopTags, usedIds) {
+      const nodes = Array.from(container.childNodes);
+      let i = 0;
+      while (i < nodes.length) {
+        const node = nodes[i];
+        if (node.nodeType === 1 && node.tagName === tagName && !node.getAttribute('data-qf-heading')) {
+          const headingText = (node.textContent || '').trim();
+          if (!headingText) { i++; continue; }
+
+          const id = node.id ? node.id : slugifyHeading(headingText, usedIds);
+          if (node.id) usedIds[node.id] = true;
+          node.id = id;
+          node.setAttribute('data-qf-heading', tagName);
+          node.classList.add('qf-heading-fold');
+
+          const sectionNodes = [];
+          let j = i + 1;
+          while (j < nodes.length) {
+            const sib = nodes[j];
+            if (sib.nodeType === 1 && stopTags.includes(sib.tagName)) break;
+            sectionNodes.push(sib);
+            j++;
+          }
+
+          const existingHtml = node.innerHTML;
+          node.innerHTML = '';
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'qf-fold-toggle';
+          toggleBtn.setAttribute('aria-expanded', 'true');
+          toggleBtn.setAttribute('aria-label', 'Collapse section: ' + headingText);
+          toggleBtn.innerHTML =
+            '<svg class="qf-fold-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>' +
+            '<span class="qf-heading-text">' + existingHtml + '</span>';
+
+          const linkSvg =
+            '<svg class="qf-anchor-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+              '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>' +
+              '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' +
+            '</svg>';
+          const checkSvg =
+            '<svg class="qf-anchor-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'qf-copy-anchor';
+          copyBtn.setAttribute('aria-label', 'Copy link to ' + headingText);
+          copyBtn.setAttribute('data-anchor', id);
+          copyBtn.innerHTML = linkSvg + '<span class="qf-copy-toast" aria-live="polite">Copied</span>';
+
+          node.appendChild(toggleBtn);
+          node.appendChild(copyBtn);
+
+          let panel = null;
+          let inner = null;
+          if (sectionNodes.length > 0) {
+            panel = document.createElement('div');
+            panel.className = 'qf-fold-panel';
+            panel.setAttribute('data-qf-panel-for', id);
+            inner = document.createElement('div');
+            inner.className = 'qf-fold-panel-inner';
+            panel.appendChild(inner);
+            node.parentNode.insertBefore(panel, node.nextSibling);
+            sectionNodes.forEach((sn) => inner.appendChild(sn));
+          }
+
+          const entry = { id, label: headingText, level: tagName, node, toggleBtn, panel };
+          qfHeadingRegistry.push(entry);
+
+          if (inner && tagName === 'H2') {
+            enhanceHeadingsInContainer(inner, 'H3', ['H2', 'H3'], usedIds);
+          }
+
+          toggleBtn.addEventListener('click', () => {
+            const willCollapse = !node.classList.contains('is-collapsed');
+            setHeadingState(entry, willCollapse);
+            syncFoldAllButtons();
+            setTimeout(updateScrollUI, 260);
+          });
+
+          let copyTimer = null;
+          copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const url = window.location.href.split('#')[0] + '#' + encodeURIComponent(id);
+            copyTextToClipboard(url, () => {
+              copyBtn.classList.add('is-copied');
+              const iconEl = copyBtn.querySelector('.qf-anchor-icon');
+              if (iconEl) iconEl.outerHTML = checkSvg;
+              if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#' + encodeURIComponent(id));
+              }
+              if (copyTimer) clearTimeout(copyTimer);
+              copyTimer = setTimeout(() => {
+                copyBtn.classList.remove('is-copied');
+                const currIcon = copyBtn.querySelector('.qf-anchor-icon');
+                if (currIcon) currIcon.outerHTML = linkSvg;
+              }, 1800);
+            });
+          });
+
+          i = j;
+          continue;
+        }
+        i++;
+      }
+    }
+
+    function expandAncestorsForHash(hashId) {
+      const target = document.getElementById(hashId);
+      if (!target) return;
+      let curr = target;
+      while (curr && curr !== document.body) {
+        if (curr.classList && curr.classList.contains('qf-fold-panel') && curr.classList.contains('is-collapsed')) {
+          const ownerId = curr.getAttribute('data-qf-panel-for');
+          const ownerEntry = qfHeadingRegistry.find((item) => item.id === ownerId);
+          if (ownerEntry) setHeadingState(ownerEntry, false);
+        }
+        curr = curr.parentNode;
+      }
+      const targetEntry = qfHeadingRegistry.find((item) => item.id === hashId);
+      if (targetEntry) setHeadingState(targetEntry, false);
+      syncFoldAllButtons();
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+
+    const postBody = document.querySelector('.qf-post-body');
+    if (postBody) {
+      const readTimeEl = document.getElementById('qfReadTime');
+      if (readTimeEl) {
+        const words = (postBody.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+        readTimeEl.textContent = Math.max(1, Math.round(words / 200)) + ' min read';
+      }
+
+      postBody.querySelectorAll('pre').forEach((pre) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'qf-code-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qf-copy-code-btn';
+        btn.textContent = 'Copy';
+        wrap.appendChild(btn);
+        let timer = null;
+        btn.addEventListener('click', () => {
+          copyTextToClipboard(pre.textContent || '', () => {
+            btn.textContent = 'Copied';
+            btn.classList.add('is-copied');
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(() => {
+              btn.textContent = 'Copy';
+              btn.classList.remove('is-copied');
+            }, 1600);
+          });
+        });
+      });
+
+      const usedIds = {};
+      enhanceHeadingsInContainer(postBody, 'H2', ['H2'], usedIds);
+      enhanceHeadingsInContainer(postBody, 'H3', ['H2', 'H3'], usedIds);
+
+      if (qfHeadingRegistry.length >= 2) {
+        if (qfFoldAllBar) {
+          qfFoldAllBar.hidden = false;
+          if (qfSectionCount) qfSectionCount.textContent = qfHeadingRegistry.length + ' sections';
+        }
+        const tocCard = document.getElementById('qfTocCard');
+        const tocList = document.getElementById('qfTocList');
+        if (tocCard && tocList) {
+          tocCard.hidden = false;
+          qfHeadingRegistry.forEach((item) => {
+            const li = document.createElement('li');
+            li.className = 'qf-toc-item' + (item.level === 'H3' ? ' is-h3' : '');
+            const a = document.createElement('a');
+            a.href = '#' + encodeURIComponent(item.id);
+            a.textContent = item.label;
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              expandAncestorsForHash(item.id);
+            });
+            li.appendChild(a);
+            tocList.appendChild(li);
+            qfTocLinks.push({ id: item.id, link: a });
+          });
+        }
+      }
+
+      const heroSvg = document.querySelector('#view-post .qf-hero-inner svg');
+      if (heroSvg) {
+        heroSvg.addEventListener('click', () => {
+          const serialized = new XMLSerializer().serializeToString(heroSvg);
+          openLightbox('data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(serialized), 'Dia Browser preview');
+        });
+      }
+      document.querySelectorAll('.qf-post-body img, .qf-hero-inner img').forEach((img) => {
+        img.addEventListener('click', () => openLightbox(img.currentSrc || img.src, img.alt));
+      });
+
+      const shareUrl = window.location.href.split('#')[0];
+      const shareTitle = (document.querySelector('.qf-single-title')?.textContent || document.title).trim();
+      const shareX = document.getElementById('qfShareX');
+      const shareReddit = document.getElementById('qfShareReddit');
+      const shareEmail = document.getElementById('qfShareEmail');
+      const shareCopy = document.getElementById('qfShareCopy');
+      if (shareX) shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareTitle) + '&url=' + encodeURIComponent(shareUrl);
+      if (shareReddit) shareReddit.href = 'https://www.reddit.com/submit?title=' + encodeURIComponent(shareTitle) + '&url=' + encodeURIComponent(shareUrl);
+      if (shareEmail) shareEmail.href = 'mailto:?subject=' + encodeURIComponent(shareTitle) + '&body=' + encodeURIComponent(shareUrl);
+      if (shareCopy) {
+        let sTimer = null;
+        shareCopy.addEventListener('click', () => {
+          copyTextToClipboard(shareUrl, () => {
+            shareCopy.textContent = 'Copied!';
+            shareCopy.classList.add('is-copied');
+            if (sTimer) clearTimeout(sTimer);
+            sTimer = setTimeout(() => {
+              shareCopy.textContent = 'Copy link';
+              shareCopy.classList.remove('is-copied');
+            }, 1800);
+          });
+        });
+      }
+    }
+
+    // Live Spotlight Search Suggestions (mirrors Blogger feed search offline)
+    const QF_SEARCH_INDEX = [
+      { title: 'Dia Browser Guide: Features, AI Tools, and What Happens to Arc', cat: 'Apps & Software', view: 'post' },
+      { title: '12 Best Android OS for PC 2026 Edition', cat: 'Alternative OS', view: 'home' },
+      { title: 'How to Pin Command Prompt to Windows 11 Taskbar', cat: 'Windows', view: 'home' },
+      { title: 'How to Stream PC Games to Android TV Using Sunshine and Moonlight', cat: 'How-To Guides', view: 'home' },
+      { title: 'Best Free and Public DNS Servers List (Windows 11, Mac & Android)', cat: 'Internet & Cloud', view: 'home' },
+      { title: 'Mozilla Firefox update tracker and offline download link', cat: 'Apps & Software', view: 'home' },
+      { title: 'Download Mi Notebook Ultra & Pro Drivers (Windows 11/10)', cat: 'Downloads', view: 'home' },
+      { title: '5 free and Reliable VPNs for Windows 11', cat: 'Apps & Software', view: 'home' },
+    ];
+    const searchField = document.getElementById('searchField');
+    const searchResults = document.getElementById('searchResults');
+    if (searchField && searchResults) {
+      searchField.addEventListener('input', () => {
+        const q = searchField.value.trim().toLowerCase();
+        if (q.length < 2) {
+          searchResults.hidden = true;
+          searchResults.innerHTML = '';
+          return;
+        }
+        const matches = QF_SEARCH_INDEX.filter(
+          (item) => item.title.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q)
+        ).slice(0, 5);
+        searchResults.innerHTML = '';
+        if (matches.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'qf-search-empty';
+          empty.textContent = 'No quick matches — press Enter to search.';
+          searchResults.appendChild(empty);
+        } else {
+          matches.forEach((m) => {
+            const a = document.createElement('a');
+            a.href = '#' + m.view;
+            a.className = 'qf-search-result-item';
+            a.addEventListener('click', (e) => {
+              e.preventDefault();
+              toggleSearch();
+              switchView(m.view);
+            });
+            const t = document.createElement('span');
+            t.className = 'qf-search-result-title';
+            t.textContent = m.title;
+            const c = document.createElement('span');
+            c.className = 'qf-search-result-meta';
+            c.textContent = m.cat;
+            a.appendChild(t);
+            a.appendChild(c);
+            searchResults.appendChild(a);
+          });
+        }
+        searchResults.hidden = false;
+      });
+    }
+
+    updateScrollUI();
   </script>
 </body>
 </html>

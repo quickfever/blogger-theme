@@ -7,10 +7,11 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js",
-    "lint": "node --check server.js"
+    "build": "node --check server.js && node --check blogger-renderer.js && node --check sample-data.js",
+    "lint": "node --check server.js && node --check blogger-renderer.js && node --check sample-data.js"
   },
   "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
     "express": "^5.1.0"
   }
 }

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quickfever Modern Magazine Theme</title>
+  <meta name="description" content="Interactive live XML previewer for the Quickfever Modern Magazine Theme for Blogger (Blogspot)." />
+  <meta property="og:title" content="Quickfever Modern Magazine Theme" />
+  <meta property="og:description" content="Interactive live XML previewer for the Quickfever Modern Magazine Theme for Blogger (Blogspot)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bar-bg: #0b0d10;
+      --bar-surface: #161a22;
+      --bar-border: #262c38;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #111318;
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    .studio-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .studio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--bar-border);
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .tab-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bar-surface);
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--bar-border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: #272e3d;
+      color: #fff;
+    }
+
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 5px;
+      border: 1px solid var(--bar-border);
+      background: var(--bar-surface);
+      color: #e2e8f0;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn:hover {
+      background: #222834;
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.active {
+      border-color: #64748b;
+      background: #272e3d;
+      color: #fff;
+    }
+
+    .studio-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .editor-pane {
+      width: 44%;
+      min-width: 340px;
+      max-width: 720px;
+      display: none;
+      flex-direction: column;
+      background: #0d1117;
+      border-right: 1px solid var(--bar-border);
+    }
+
+    .editor-pane.open {
+      display: flex;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #131822;
+      border-bottom: 1px solid var(--bar-border);
+      font-size: 12px;
+    }
+
+    .editor-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .editor-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .editor-textarea {
+      flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 14px;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .editor-status {
+      padding: 7px 12px;
+      font-size: 11.5px;
+      border-top: 1px solid var(--bar-border);
+      background: #131822;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editor-status.error {
+      background: #2b1215;
+      color: #fca5a5;
+      border-top-color: #7f1d1d;
+    }
+
+    .editor-status.ok {
+      color: #86efac;
+    }
+
+    .preview-stage {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: #1c2029;
+    }
+
+    .error-banner {
+      display: none;
+      padding: 10px 16px;
+      background: #450a0a;
+      color: #fecaca;
+      border-bottom: 1px solid #991b1b;
+      font-size: 12.5px;
+      font-family: ui-monospace, monospace;
+      white-space: pre-wrap;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    .viewport-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 0;
+      overflow: auto;
+      transition: padding 0.2s;
+    }
+
+    .viewport-wrap.framed {
+      padding: 18px;
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #ffffff;
+      transition: width 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .viewport-wrap.framed .preview-frame {
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid #334155;
+    }
+
+    .studio-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 5px 14px;
+      background: var(--bar-bg);
+      border-top: 1px solid var(--bar-border);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .studio-footer a {
+      color: #cbd5e1;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .editor-pane.open {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        z-index: 15;
+      }
+      .viewport-group {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="studio-bar">
+      <div class="brand-group">
+        <span class="brand-mark">QUICKFEVER</span>
+        <span class="brand-tag">Live XML</span>
+      </div>
+
+      <div class="tab-group" role="tablist" aria-label="Preview view">
+        <button class="tab-btn active" data-view="home" onclick="setView('home')">Homepage</button>
+        <button class="tab-btn" data-view="post" onclick="setView('post')">Single Post</button>
+        <button class="tab-btn" data-view="layout" onclick="setView('layout')">Layout Editor</button>
+        <button class="tab-btn" data-view="static" onclick="setView('static')">Static Mockup</button>
+      </div>
+
+      <div class="actions-group">
+        <div class="tab-group viewport-group" aria-label="Viewport size">
+          <button class="tab-btn active" data-width="100%" onclick="setViewport('100%', this)">Desktop</button>
+          <button class="tab-btn" data-width="768px" onclick="setViewport('768px', this)">Tablet</button>
+          <button class="tab-btn" data-width="390px" onclick="setViewport('390px', this)">Mobile</button>
+        </div>
+        <button class="btn" id="toggleEditorBtn" onclick="toggleEditor()">Edit XML</button>
+        <a class="btn btn-primary" href="/theme.xml?download=1" download="theme.xml">Download XML</a>
+      </div>
+    </header>
+
+    <div class="studio-body">
+      <section class="editor-pane" id="editorPane" aria-label="theme.xml editor">
+        <div class="editor-toolbar">
+          <span class="editor-file">theme.xml</span>
+          <div class="editor-btns">
+            <button class="btn" onclick="resetXml()">Reset</button>
+            <button class="btn" onclick="runLiveDraft()">Preview Draft</button>
+            <button class="btn btn-primary" onclick="saveXml()">Save</button>
+          </div>
+        </div>
+        <textarea class="editor-textarea" id="xmlEditor" spellcheck="false"></textarea>
+        <div class="editor-status" id="editorStatus">
+          <span>Ready</span>
+        </div>
+      </section>
+
+      <main class="preview-stage">
+        <div class="error-banner" id="errorBanner"></div>
+        <div class="viewport-wrap" id="viewportWrap">
+          <iframe class="preview-frame" id="previewFrame" title="Live Blogger XML theme preview" src="/live?view=home"></iframe>
+        </div>
+      </main>
+    </div>
+
+    <footer class="studio-footer">
+      <span id="sourceLabel">Rendering live from <code>theme.xml</code> using sample blog posts &amp; simulated Blogger tags.</span>
+      <a href="/live?view=home" target="_blank" rel="noopener">Open raw rendered page</a>
+    </footer>
+  </div>
+
+  <script>
+    let currentView = 'home';
+    let editorLoaded = false;
+    let draftActive = false;
+
+    const frame = document.getElementById('previewFrame');
+    const editorPane = document.getElementById('editorPane');
+    const editorEl = document.getElementById('xmlEditor');
+    const statusEl = document.getElementById('editorStatus');
+    const errorBanner = document.getElementById('errorBanner');
+    const sourceLabel = document.getElementById('sourceLabel');
+    const viewportWrap = document.getElementById('viewportWrap');
+    const toggleEditorBtn = document.getElementById('toggleEditorBtn');
+
+    function setStatus(msg, kind) {
+      statusEl.className = 'editor-status' + (kind ? ' ' + kind : '');
+      statusEl.textContent = msg;
+    }
+
+    function showError(msg) {
+      if (msg) {
+        errorBanner.textContent = msg;
+        errorBanner.classList.add('visible');
+      } else {
+        errorBanner.textContent = '';
+        errorBanner.classList.remove('visible');
+      }
+    }
+
+    function getLiveUrl(view) {
+      if (view === 'post') return '/live?view=post&post=dia-browser';
+      if (view === 'layout') return '/live?view=layout';
+      return '/live?view=home';
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll('[data-view]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+
+      if (view === 'static') {
+        showError('');
+        frame.removeAttribute('srcdoc');
+        frame.src = '/preview.html';
+        sourceLabel.innerHTML = 'Showing original static <code>preview.html</code> mockup.';
+        return;
+      }
+
+      if (draftActive && editorLoaded) {
+        runLiveDraft();
+        return;
+      }
+
+      showError('');
+      frame.removeAttribute('srcdoc');
+      frame.src = getLiveUrl(view);
+      sourceLabel.innerHTML = 'Rendering live from <code>theme.xml</code> using sample blog posts &amp; simulated Blogger tags.';
+    }
+
+    function setViewport(width, clickedBtn) {
+      document.querySelectorAll('[data-width]').forEach((btn) => {
+        btn.classList.toggle('active', btn === clickedBtn);
+      });
+      if (width === '100%') {
+        viewportWrap.classList.remove('framed');
+        frame.style.width = '100%';
+      } else {
+        viewportWrap.classList.add('framed');
+        frame.style.width = width;
+      }
+    }
+
+    async function loadXml() {
+      setStatus('Loading theme.xml…');
+      try {
+        const res = await fetch('/api/theme-xml');
+        const data = await res.json();
+        editorEl.value = data.xml || '';
+        editorLoaded = true;
+        if (data.valid) {
+          setStatus('Valid XML (' + Math.round((data.xml || '').length / 1024) + ' KB)', 'ok');
+          showError('');
+        } else {
+          setStatus('XML syntax error', 'error');
+          showError((data.errors || []).join('\n'));
+        }
+      } catch (err) {
+        setStatus('Failed to load theme.xml', 'error');
+      }
+    }
+
+    async function toggleEditor() {
+      const opening = !editorPane.classList.contains('open');
+      editorPane.classList.toggle('open', opening);
+      toggleEditorBtn.classList.toggle('active', opening);
+      if (opening && !editorLoaded) {
+        await loadXml();
+      }
+    }
+
+    async function resetXml() {
+      draftActive = false;
+      await loadXml();
+      if (currentView !== 'static') {
+        frame.removeAttribute('srcdoc');
+        frame.src = getLiveUrl(currentView);
+        sourceLabel.innerHTML = 'Rendering live from <code>theme.xml</code> using sample blog posts &amp; simulated Blogger tags.';
+      }
+    }
+
+    async function runLiveDraft() {
+      if (currentView === 'static') {
+        setView('home');
+      }
+      setStatus('Rendering draft…');
+      try {
+        const res = await fetch('/api/render-xml', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            xml: editorEl.value,
+            view: currentView === 'static' ? 'home' : currentView,
+            post: 'dia-browser',
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          setStatus('XML error — fix before previewing', 'error');
+          showError((data.errors || ['Unknown XML error']).join('\n'));
+          return;
+        }
+        draftActive = true;
+        showError('');
+        frame.srcdoc = data.html;
+        sourceLabel.innerHTML = 'Previewing <strong>unsaved draft</strong> of <code>theme.xml</code>.';
+        setStatus('Draft rendered live (unsaved)', 'ok');
+      } catch (err) {
+        setStatus('Failed to render draft', 'error');
+      }
+    }
+
+    async function saveXml() {
+      setStatus('Saving to theme.xml…');
+      try {
+        const res = await fetch('/api/theme-xml', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ xml: editorEl.value }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          setStatus('Save blocked: invalid XML', 'error');
+          showError((data.errors || [data.error || 'Invalid XML']).join('\n'));
+          return;
+        }
+        draftActive = false;
+        showError('');
+        setStatus('Saved to theme.xml', 'ok');
+        if (currentView !== 'static') {
+          frame.removeAttribute('srcdoc');
+          frame.src = getLiveUrl(currentView);
+        }
+        sourceLabel.innerHTML = 'Saved &amp; rendering live from <code>theme.xml</code>.';
+      } catch (err) {
+        setStatus('Save failed', 'error');
+      }
+    }
+
+    editorEl.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+        e.preventDefault();
+        saveXml();
+      }
+    });
+  </script>
+</body>
+</html>
