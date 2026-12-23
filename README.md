@@ -16,6 +16,7 @@ Designed for technology publications, software reviews, tutorials, and editorial
 </div>
 
 ---
+<img width="2370" height="1804" alt="Kiri 2026-12-23 at 10 52 38" src="https://github.com/user-attachments/assets/03fc1215-fb5a-4854-9349-e992a95d8210" />
 
 ## Overview
 
