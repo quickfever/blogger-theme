@@ -1,0 +1,16 @@
+{
+  "name": "quickfever-blogger-theme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local interactive preview server for the Quickfever Modern Magazine Theme for Blogger",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quickfever Theme Preview - Blogger / Blogspot</title>
+  <title>Quickfever Modern Magazine Theme</title>
+  <meta name="description" content="Interactive preview for the Quickfever Modern Magazine Theme for Blogger (Blogspot), showcasing the homepage and single post layouts." />
+  <meta property="og:title" content="Quickfever Modern Magazine Theme" />
+  <meta property="og:description" content="Interactive preview for the Quickfever Modern Magazine Theme for Blogger (Blogspot), showcasing the homepage and single post layouts." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1516,9 +1519,10 @@
   <div class="qf-search-modal" id="searchModal" onclick="if(event.target===this) toggleSearch()">
     <div class="qf-search-box">
       <div class="qf-search-input-wrap">
-        <input type="text" class="qf-search-input" placeholder="Search guides, tools, OS, downloads..." id="searchField" />
+        <input type="text" class="qf-search-input" placeholder="Search guides, tools, OS, downloads..." id="searchField" onkeydown="if(event.key==='Enter') doSearch()" />
         <button class="qf-btn-red" style="padding: 10px 18px;" onclick="doSearch()">Search</button>
       </div>
+      <p id="searchFeedback" style="display:none; margin-top:12px; font-size:13px; color:#374151;"></p>
     </div>
   </div>
 
@@ -1554,17 +1558,23 @@
 
     function toggleSearch() {
       const modal = document.getElementById('searchModal');
+      const feedback = document.getElementById('searchFeedback');
       modal.classList.toggle('active');
       if (modal.classList.contains('active')) {
+        if (feedback) {
+          feedback.style.display = 'none';
+          feedback.textContent = '';
+        }
         setTimeout(() => document.getElementById('searchField').focus(), 100);
       }
     }
 
     function doSearch() {
       const q = document.getElementById('searchField').value.trim();
-      if (q) {
-        alert('Searching for: ' + q + '\n(On Blogger, this queries /search?q=' + encodeURIComponent(q) + ')');
-        toggleSearch();
+      const feedback = document.getElementById('searchFeedback');
+      if (q && feedback) {
+        feedback.textContent = 'Searching for: "' + q + '" (On Blogger, this queries /search?q=' + encodeURIComponent(q) + ')';
+        feedback.style.display = 'block';
       }
     }
 
