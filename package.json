@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Local interactive preview server for the Quickfever Modern Magazine Theme for Blogger",
+  "description": "Local interactive preview server for Verke, a modern editorial theme for Blogger",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",

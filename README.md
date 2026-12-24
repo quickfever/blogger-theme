@@ -1,6 +1,6 @@
 <div align="center">
 
-# Quickfever Modern Magazine Theme for Blogger
+# Verke
 
 **A clean, responsive editorial theme for Blogger (Blogspot).**  
 Designed for technology publications, software reviews, tutorials, and guides with a dark frosted glass header, crisp white canvas, and built-in reader tools.
@@ -20,7 +20,7 @@ Designed for technology publications, software reviews, tutorials, and guides wi
 
 ## Overview
 
-Quickfever pairs a **full-width dark frosted glass header** with a **pure white (`#ffffff`) editorial background** and a **crisp blue accent (`#0071e3`)**. It supports:
+**Verke** pairs a **full-width dark frosted glass header** with a **pure white (`#ffffff`) editorial background** and a **crisp blue accent (`#0071e3`)**. It supports:
 - A horizontal **Top 5 Ranked Stories** strip with automatic CSS counter numbering.
 - A split **Articles Grid** (large featured story on the left, 2x2 grid on the right).
 - A focused **Single Article View** with breadcrumbs, foldable sections, a sticky table of contents, framed hero imagery, share controls, related posts, and styled comments.
